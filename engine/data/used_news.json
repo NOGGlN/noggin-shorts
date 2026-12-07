@@ -375,5 +375,40 @@
   "real": true,
   "link": "https://www.nike.com/launch/t/air-jordan-6-white-infrared-white-and-light-crimson",
   "kind": "brief"
+ },
+ {
+  "date": "2026-12-09",
+  "text": "NASA's newest space telescope just sent back its first pictures.",
+  "real": true,
+  "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
+  "kind": "story"
+ },
+ {
+  "date": "2026-12-09",
+  "text": "The most famous Velociraptor was never just one dinosaur.",
+  "real": true,
+  "link": "https://www.nationalgeographic.com/science/article/velociraptor-mongoliensis-four-species",
+  "kind": "story"
+ },
+ {
+  "date": "2026-12-09",
+  "text": "A bush baby tried to sneak into a Portuguese cafe in South Africa.",
+  "real": true,
+  "link": "https://www.upi.com/Odd_News/2026/12/04/safrica-bush-baby-cafe/2621796408913/",
+  "kind": "story"
+ },
+ {
+  "date": "2026-12-09",
+  "text": "Bad Bunny is Spotify's top artist for a record fifth time",
+  "real": true,
+  "link": "https://newsroom.spotify.com/2026-12-02/2026-wrapped-bad-bunny-global-top-artist/",
+  "kind": "brief"
+ },
+ {
+  "date": "2026-12-09",
+  "text": "Hyundai opened a factory that can build 200,000 EVs a year",
+  "real": true,
+  "link": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001316",
+  "kind": "brief"
  }
 ]
