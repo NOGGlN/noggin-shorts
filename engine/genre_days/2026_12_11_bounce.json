@@ -1,0 +1,14 @@
+{
+ "kind": "bounce",
+ "format": "short",
+ "id": "bounce-2026-12-11-fire",
+ "palette": "fire",
+ "start": [125, -40],
+ "speed": 690,
+ "gravity": 935,
+ "hue_step": 0.053,
+ "hook": ["IT GROWS ON EVERY BOUNCE", "CAN YOU COUNT THEM ALL?"],
+ "end_text": "NO ROOM LEFT",
+ "title": "It grows on every single bounce 🔥 #shorts",
+ "description": "One fire ball. Every bounce it gets bigger, until there is no room left. How many bounces did you count?\nComment your count 👇\n\n#satisfying #bounce #oddlysatisfying #noggin #shorts"
+}
