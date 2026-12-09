@@ -1,0 +1,106 @@
+"""Noggin long video, Saturday 12 Dec 2026: "5 rounds, 5 categories" (40 questions, rising difficulty, final boss round).
+Rendered by:  cd engine && python3 make_long.py long/long_2026_12_12.py 2026-12-12
+Every question: q, opts (4), a (index of the right option), fact (one-line fun fact), emojis (pictures only).
+No emoji inside q / opts / fact. Facts are textbook/encyclopedic (Britannica, USGS, NOAA, NASA, NHS, sports rulebooks).
+"""
+
+TITLE = "5 categories, 40 questions. How many can you get? 🧠"
+HOOK = ["5 rounds, 5 categories, 40 questions. Grab a pen and keep score.",
+        "Animals, food, the human body, sports and a final boss round about planet Earth."]
+TAGS = ["trivia", "quiz", "general knowledge", "trivia quiz", "categories quiz", "pub quiz", "keep score", "noggin"]
+INTRO_SUB = "5 ROUNDS. 5 CATEGORIES."
+INTRO_INFO = "ANIMALS  -  FOOD  -  HUMAN BODY  -  SPORTS  -  FINAL BOSS: PLANET EARTH"
+PREV = dict(title="45 QUESTIONS FROM EASY TO IMPOSSIBLE", url="https://www.youtube.com/watch?v=Z-2XJ6FD4Qs")
+
+ROUNDS = [
+    dict(name="ROUND 1", topic="ANIMALS", level="WARM UP", timer=5, color=(70, 190, 120), questions=[
+        dict(q="Which animal is called the ship of the desert?", opts=["Horse", "Camel", "Llama", "Donkey"], a=1,
+             fact="A camel's hump stores fat, not water.", emojis=["🐫", "🏜️"]),
+        dict(q="What do giant pandas mostly eat?", opts=["Fish", "Bamboo", "Berries", "Insects"], a=1,
+             fact="Bamboo makes up about 99 percent of a panda's diet.", emojis=["🐼", "🎋"]),
+        dict(q="Where do wild koalas live?", opts=["South America", "Africa", "Australia", "India"], a=2,
+             fact="Koalas sleep for up to about 20 hours a day.", emojis=["🐨"]),
+        dict(q="What is a baby goat called?", opts=["A calf", "A foal", "A lamb", "A kid"], a=3,
+             fact="A baby horse is a foal and a baby cow is a calf.", emojis=["🐐"]),
+        dict(q="An animal that eats only plants is called a...", opts=["Carnivore", "Herbivore", "Omnivore", "Insectivore"], a=1,
+             fact="Animals that eat plants and meat, like us, are omnivores.", emojis=["🐄", "🌿"]),
+        dict(q="How many arms does a starfish usually have?", opts=["4", "5", "6", "8"], a=1,
+             fact="Some kinds of sea star have as many as 40 arms.", emojis=["⭐", "🌊"]),
+        dict(q="Which is the largest bird alive today?", opts=["Emu", "Albatross", "Ostrich", "Condor"], a=2,
+             fact="Ostriches can't fly, but they can run at about 70 km/h.", emojis=["🐦"]),
+        dict(q="Which is the tallest animal in the world?", opts=["Elephant", "Giraffe", "Moose", "Camel"], a=1,
+             fact="A giraffe has 7 neck bones, the same number as you.", emojis=["🦒"]),
+    ]),
+    dict(name="ROUND 2", topic="FOOD & DRINK", level="EASY", timer=6, color=(255, 160, 60), questions=[
+        dict(q="Raisins are dried versions of which fruit?", opts=["Plums", "Grapes", "Cherries", "Figs"], a=1,
+             fact="Dried plums are called prunes.", emojis=["🍇"]),
+        dict(q="What is the main ingredient of hummus?", opts=["Lentils", "Peas", "Chickpeas", "White beans"], a=2,
+             fact="Hummus is the Arabic word for chickpea.", emojis=["🥙"]),
+        dict(q="Feta cheese comes from which country?", opts=["Italy", "Greece", "France", "Spain"], a=1,
+             fact="Real feta is made from sheep's milk, sometimes mixed with goat's.", emojis=["🧀", "🇬🇷"]),
+        dict(q="Sauerkraut is made from which vegetable?", opts=["Cucumber", "Onion", "Cabbage", "Carrot"], a=2,
+             fact="Sauerkraut means sour cabbage in German.", emojis=["🥬"]),
+        dict(q="Tofu is made from which bean?", opts=["Kidney bean", "Soybean", "Black bean", "Green bean"], a=1,
+             fact="Tofu is made by curdling soy milk, a bit like making cheese.", emojis=["🫘"]),
+        dict(q="What makes a popcorn kernel pop?", opts=["Air", "Oil", "Sugar", "Water"], a=3,
+             fact="The water inside turns to steam and bursts the shell open.", emojis=["🍿"]),
+        dict(q="Which spice is the most expensive by weight?", opts=["Vanilla", "Saffron", "Cinnamon", "Cardamom"], a=1,
+             fact="Saffron threads come from crocus flowers and are picked by hand.", emojis=["🌸"]),
+        dict(q="What gives chilli peppers their heat?", opts=["Caffeine", "Citric acid", "Capsaicin", "Menthol"], a=2,
+             fact="Chilli heat is measured on the Scoville scale.", emojis=["🌶️", "🔥"]),
+    ]),
+    dict(name="ROUND 3", topic="HUMAN BODY", level="MEDIUM", timer=6, color=(255, 110, 160), questions=[
+        dict(q="Where in your body is the femur?", opts=["Arm", "Thigh", "Back", "Skull"], a=1,
+             fact="The femur is the longest bone in the human body.", emojis=["🦵"]),
+        dict(q="How many chambers does the human heart have?", opts=["2", "3", "4", "6"], a=2,
+             fact="Two atria on top, two ventricles below.", emojis=["❤️"]),
+        dict(q="Your skin makes which vitamin in sunlight?", opts=["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], a=3,
+             fact="Vitamin D helps your body use calcium for strong bones.", emojis=["☀️"]),
+        dict(q="Which organs filter your blood and make urine?", opts=["Liver", "Kidneys", "Lungs", "Stomach"], a=1,
+             fact="Most people have two, but you can live a healthy life with one.", emojis=["🫘", "💧"]),
+        dict(q="What is the patella better known as?", opts=["Kneecap", "Elbow", "Collarbone", "Heel"], a=0,
+             fact="A baby's kneecaps are mostly soft cartilage at first.", emojis=["🦵"]),
+        dict(q="What do red blood cells carry around your body?", opts=["Vitamins", "Oxygen", "Fat", "Salt"], a=1,
+             fact="Their red colour comes from haemoglobin, which contains iron.", emojis=["🩸"]),
+        dict(q="Which coloured part of your eye controls the pupil size?", opts=["Retina", "Cornea", "Iris", "Lens"], a=2,
+             fact="Your pupils shrink in bright light and grow in the dark.", emojis=["👁️"]),
+        dict(q="Which muscle under your lungs helps you breathe?", opts=["Biceps", "Diaphragm", "Abdominals", "Pectorals"], a=1,
+             fact="Hiccups happen when your diaphragm suddenly twitches.", emojis=["🫁"]),
+    ]),
+    dict(name="ROUND 4", topic="SPORTS & GAMES", level="HARD", timer=6, color=(90, 150, 255), questions=[
+        dict(q="How many squares are on a chessboard?", opts=["49", "64", "81", "100"], a=1,
+             fact="8 rows of 8, alternating light and dark.", emojis=["♟️"]),
+        dict(q="How many rings are on the Olympic flag?", opts=["4", "5", "6", "7"], a=1,
+             fact="The rings stand for the union of the 5 inhabited continents.", emojis=["🏅"]),
+        dict(q="In tennis, what does the score love mean?", opts=["Zero", "A tie", "Match point", "A foul"], a=0,
+             fact="When it's 40 all, the score is called deuce.", emojis=["🎾"]),
+        dict(q="In golf, what do you call one shot under par?", opts=["Eagle", "Birdie", "Bogey", "Albatross"], a=1,
+             fact="Two under par is an eagle, one over par is a bogey.", emojis=["⛳"]),
+        dict(q="How many points is a touchdown worth in American football?", opts=["3", "6", "7", "8"], a=1,
+             fact="A field goal is worth 3 points.", emojis=["🏈"]),
+        dict(q="What is a perfect score in ten-pin bowling?", opts=["100", "200", "300", "500"], a=2,
+             fact="That takes 12 strikes in a row.", emojis=["🎳"]),
+        dict(q="What is the highest score with three darts?", opts=["150", "160", "180", "200"], a=2,
+             fact="Three treble 20s: 60 + 60 + 60.", emojis=["🎯"]),
+        dict(q="How long is a marathon?", opts=["40 km", "42.195 km", "45 km", "50 km"], a=1,
+             fact="That exact distance comes from the 1908 London Olympics.", emojis=["🏃", "🏁"]),
+    ]),
+    dict(name="FINAL BOSS", topic="PLANET EARTH", level="IMPOSSIBLE", timer=7, color=(255, 80, 90), boss=True, questions=[
+        dict(q="Which gas makes up most of the air we breathe?", opts=["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"], a=1,
+             fact="Air is about 78 percent nitrogen and 21 percent oxygen.", emojis=["💨"]),
+        dict(q="About how much of Earth's surface is covered by water?", opts=["51 percent", "61 percent", "71 percent", "81 percent"], a=2,
+             fact="About 97 percent of all Earth's water is in the oceans.", emojis=["🌍", "🌊"]),
+        dict(q="Which continent has the most countries?", opts=["Asia", "Europe", "Africa", "South America"], a=2,
+             fact="Africa has 54 countries.", emojis=["🗺️"]),
+        dict(q="Which is the longest mountain range on land?", opts=["Himalayas", "Rocky Mountains", "Andes", "Alps"], a=2,
+             fact="It runs down the whole west side of South America.", emojis=["🏔️"]),
+        dict(q="Roughly how old is planet Earth?", opts=["45 million years", "450 million years", "4.5 billion years", "13.8 billion years"], a=2,
+             fact="13.8 billion years is the age of the whole universe.", emojis=["🌎", "⏳"]),
+        dict(q="What is the deepest known point in the ocean called?", opts=["Tonga Deep", "Challenger Deep", "Puerto Rico Trench", "Java Trench"], a=1,
+             fact="It is nearly 11 km down, in the Mariana Trench.", emojis=["🌊", "⚓"]),
+        dict(q="Earth's inner core is mostly made of which metal?", opts=["Gold", "Copper", "Iron", "Lead"], a=2,
+             fact="It is solid and nearly as hot as the surface of the Sun.", emojis=["🔥", "🌍"]),
+        dict(q="How long does Earth take to spin once, measured against the stars?", opts=["Exactly 24 hours", "23 h 56 min", "24 h 4 min", "25 hours"], a=1,
+             fact="The extra 4 minutes in a normal day come from Earth's orbit.", emojis=["🌐", "⭐"]),
+    ]),
+]

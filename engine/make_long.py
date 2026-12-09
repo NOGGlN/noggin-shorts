@@ -5,7 +5,8 @@ Usage:  python3 make_long.py long/long_YYYY_MM_DD.py YYYY-MM-DD [--stills | --pr
   --preview  a low-res 960x540 preview of the first SECONDS (default 45) with sound: /tmp/long_preview_<date>.mp4
   (none)     the full video: videos/<date>/long-video.mp4 + videos/<date>/long_manifest.json, appends the questions to
              data/used_questions.json (refuses questions already in there).
-Episode file (see long/long_2026_11_07.py): TITLE, HOOK (2 lines for the description), TAGS, ROUNDS = [dict(name, topic, level,
+Episode file (see long/long_2026_11_07.py): TITLE, HOOK (2 lines for the description), TAGS, optional INTRO_SUB (yellow intro line,
+default "EASY TO IMPOSSIBLE"), INTRO_INFO (small intro line), PREV = dict(title, url) of the previous long video (end screen + description), ROUNDS = [dict(name, topic, level,
 timer (s), color, boss?, questions=[dict(q, opts (4), a (index), fact, emojis)])].
 Owner's rule: the viewer just plays. Noggin is only a friendly host/decoration: never competes, guesses, answers or keeps a score.
 Sound: no music; a quiet synthesized ambient bed + ticks, whooshes and reveal dings (genres/gcommon.py Mix).
@@ -95,7 +96,7 @@ def chapters(segs):
         if not s.get("chapter"): continue
         m, sec = divmod(int(s["t0"]), 60)
         if s["kind"] == "card":
-            R = s["R"]; lab = f"Final boss: {tc(R['topic']).lower()} questions" if R.get("boss") else f"{tc(R['name'])}: {tc(R['topic'])} ({tc(R['level'])})"
+            R = s["R"]; lab = f"Final boss: {tc(R['topic'])}" if R.get("boss") else f"{tc(R['name'])}: {tc(R['topic'])} ({tc(R['level'])})"
         else: lab = "Your score + rating"
         out.append((f"{m}:{sec:02d}", lab.replace("&", "and")))
     return out
@@ -190,10 +191,10 @@ class Painter:
 
     def f_intro(self, im, s, lt, t):
         g.paste(im, g.T(f"{s['total']} QUESTIONS", 190, WHITE, 16), W/2, 250, g.back(lt/0.35))
-        g.paste(im, g.T("EASY TO IMPOSSIBLE", 110, YEL, 12), W/2, 430, g.back((lt - 0.5)/0.35), rot=-3)
+        g.paste(im, g.T(getattr(self.ep, "INTRO_SUB", "EASY TO IMPOSSIBLE"), 110, YEL, 12, maxw=1500), W/2, 430, g.back((lt - 0.5)/0.35), rot=-3)
         g.paste(im, g.T("GRAB A PEN AND KEEP SCORE", 80, WHITE, 10), W/2, 640, g.back((lt - 1.4)/0.35))
         g.paste(im, g.T("+1 POINT FOR EVERY RIGHT ANSWER", 56, GRN, 8), W/2, 760, g.back((lt - 2.2)/0.35))
-        g.paste(im, g.T("5 ROUNDS  -  A TIMER ON EVERY QUESTION  -  FINAL BOSS AT THE END", 42, (210, 200, 240), 6, maxw=1400), W/2 - 120, 870, g.back((lt - 3.0)/0.35))
+        g.paste(im, g.T(getattr(self.ep, "INTRO_INFO", f"{len(self.ep.ROUNDS)} ROUNDS  -  A TIMER ON EVERY QUESTION  -  FINAL BOSS AT THE END"), 42, (210, 200, 240), 6, maxw=1400), W/2 - 120, 870, g.back((lt - 3.0)/0.35))
         put_noggin(im, t, "wave", 1770, 930, 0.65)
 
     def f_card(self, im, s, lt, t):
@@ -215,7 +216,9 @@ class Painter:
 
     def f_outro(self, im, s, lt, t):
         g.paste(im, g.T(f"WHAT'S YOUR SCORE OUT OF {s['total']}?", 110, WHITE, 12), W/2, 170, g.back(lt/0.35))
-        rows = [("0 - 15", "WARMING UP", (150, 200, 255)), ("16 - 30", "SHARP", GRN), ("31 - 40", "BIG BRAIN", YEL), ("41 - 45", "GENIUS", (255, 120, 170))]
+        n = s["total"]; c1, c2, c3 = n//3, 2*n//3, n - n//9          # 45 -> 15/30/40, 40 -> 13/26/36
+        rows = [(f"0 - {c1}", "WARMING UP", (150, 200, 255)), (f"{c1 + 1} - {c2}", "SHARP", GRN), (f"{c2 + 1} - {c3}", "BIG BRAIN", YEL),
+                (f"{c3 + 1} - {n}", "GENIUS", (255, 120, 170))]
         for i, (a, b, c) in enumerate(rows):
             k = g.back((lt - 0.6 - 0.35*i)/0.3); y = 360 + i*120
             g.paste(im, g.T(a, 70, WHITE, 9), 760, y, k, anchor="r"); g.paste(im, g.T(b, 70, c, 9), 840, y, k, anchor="l")
@@ -225,7 +228,12 @@ class Painter:
     def f_end(self, im, s, lt, t):
         g.paste(im, g.T("THANKS FOR PLAYING!", 140, WHITE, 14), W/2, 260, g.back(lt/0.35))
         g.paste(im, g.T("SUBSCRIBE FOR A NEW QUIZ EVERY SATURDAY", 76, YEL, 10), W/2, 430, g.back((lt - 0.5)/0.35))
-        put_noggin(im, t, "wave", W/2, 760, 1.0)
+        prev = getattr(self.ep, "PREV", None)
+        if prev:   # invite to the previous long video (its link goes in the description)
+            g.paste(im, g.T("UP NEXT: PLAY OUR LAST QUIZ", 60, GRN, 8), W/2, 560, g.back((lt - 1.0)/0.35))
+            g.paste(im, g.T(prev["title"], 52, WHITE, 7, maxw=1500), W/2, 650, g.back((lt - 1.4)/0.35))
+            put_noggin(im, t, "wave", W/2, 880, 0.75)
+        else: put_noggin(im, t, "wave", W/2, 760, 1.0)
 
     # ---- sound
     def audio(self, path):
@@ -316,7 +324,7 @@ if __name__ == "__main__":
     fname = "long-video.mp4"; mp4 = os.path.join(outdir, fname)
     render(int(P.dur*FPS), wav, mp4, tmp)
     chs = chapters(P.segs)
-    desc = "\n".join(ep.HOOK) + "\n\n" + "\n".join(f"{a} {b}" for a, b in chs) + "\n\nComment your score 👇\n\n#trivia #quiz #noggin"
+    desc = "\n".join(ep.HOOK) + "\n\n" + "\n".join(f"{a} {b}" for a, b in chs) + "\n\nComment your score 👇" + (f"\n\nPlay our last quiz: {ep.PREV['url']}" if getattr(ep, "PREV", None) else "") + "\n\n#trivia #quiz #noggin"
     man = [dict(file=fname, url=RAW.format(date=date, file=fname), kind="long", format="video", title=ep.TITLE, description=desc,
                 tags=ep.TAGS, seconds=round(P.dur, 1), questions=total, chapters=chs)]
     json.dump(man, open(os.path.join(outdir, "long_manifest.json"), "w"), ensure_ascii=False, indent=1)

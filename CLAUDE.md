@@ -208,6 +208,10 @@ concatenates and muxes the audio). Reuses `genres/gcommon.py` (fonts, emoji, eas
 Each episode is a data file `engine/long/long_YYYY_MM_DD.py`: TITLE, HOOK (2 description lines), TAGS,
 ROUNDS = [dict(name, topic, level, timer (5-7 s), color, boss=True for the last one, questions=[dict(q, opts (4), a, fact, emojis)])].
 Sample/first episode: `long/long_2026_11_07.py` (45 questions, 4 rounds of 10 + a 5-question final boss, 8:45).
+Optional episode fields: INTRO_SUB (yellow intro line, default "EASY TO IMPOSSIBLE"), INTRO_INFO (small intro line),
+PREV = dict(title, url) of the previous long video (shown on the end screen as "UP NEXT: PLAY OUR LAST QUIZ" + link in the description).
+The score ladder on the outro scales to any question count. Formats used so far (rotate, don't repeat back to back):
+2026-11-07 "45 questions, easy to impossible"; 2026-12-12 "5 rounds, 5 categories" (40 q: animals, food, body, sports, boss planet Earth, 7:59).
 - **OWNER'S RULE: the viewer just plays.** Noggin never competes with the viewer: no "beat Noggin", no Noggin score, no Noggin guessing or
   answering, no "Noggin vs you". Noggin is only a friendly host/decoration (waving, cheering, in a corner). The only score is the viewer's own.
 - Structure the engine draws: hook in the first seconds ("45 QUESTIONS / EASY TO IMPOSSIBLE / GRAB A PEN AND KEEP SCORE"), a card per round,
